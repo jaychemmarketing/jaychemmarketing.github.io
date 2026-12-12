@@ -59,7 +59,7 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;letter-spacing:-0.015em !impor
     </sc-if>
     <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
       <div style="display:flex;align-items:center;gap:8px">
-        <a href="#contact" onClick="{{ closeMenu }}" style="white-space:nowrap;font-size:15px;font-weight:600;color:#FFFFFF;text-decoration:none;background:#E2501B;padding:0 16px;height:44px;display:flex;align-items:center;border-radius:999px;transition:background .15s,transform .15s" style-hover="background:#F06A24;transform:translateY(-1px)" style-active="background:#C4410F;transform:translateY(0)">Contact us</a>
+        <a href="#contact" onClick="{{ closeMenu }}" style="white-space:nowrap;font-size:13px;font-weight:600;color:#FFFFFF;text-decoration:none;background:#E2501B;padding:0 14px;height:36px;display:flex;align-items:center;border-radius:999px;transition:background .15s,transform .15s" style-hover="background:#F06A24;transform:translateY(-1px)" style-active="background:#C4410F;transform:translateY(0)">Contact us</a>
         <button onClick="{{ toggleMenu }}" aria-label="Menu" style-hover="background:#F06A24;transform:translateY(-1px)" style-active="background:#C4410F;transform:translateY(0)" style="transition:background .15s,transform .15s;width:44px;height:44px;border-radius:999px;border:none;background:#E2501B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0">
           <span style="width:18px;height:2px;border-radius:2px;background:#FFFFFF;transition:transform .2s;transform:{{ bar1 }}"></span>
           <span style="width:18px;height:2px;border-radius:2px;background:#FFFFFF;transition:opacity .2s;opacity:{{ bar2 }}"></span>
@@ -466,23 +466,23 @@ h1,h2,h3{font-family:'Merriweather',Georgia,serif;letter-spacing:-0.015em !impor
 <footer data-screen-label="Footer" style="background:#2A1C0E;color:#E3D2B4">
   <div style="max-width:1180px;margin:0 auto;padding:clamp(56px,8vw,72px) clamp(20px,5vw,28px) 32px">
     <div style="display:grid;grid-template-columns:{{ footCols }};justify-content:space-between;align-items:start;gap:{{ footGap }};margin-bottom:56px">
-      <div style="display:flex;flex-direction:column;gap:14px;flex:0 1 auto">
+      <div style="display:flex;flex-direction:column;gap:14px;flex:0 1 auto;grid-column:{{ footSpan }}">
         <a href="#home" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#FFB547">
           <img src="assets/jcm-sun.png" alt="" style="height:34px;width:34px;display:block"><span style="font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:15px;letter-spacing:-0.015em;line-height:1.15;color:#F06A24;white-space:{{ footLogoWrap }};max-width:{{ footLogoMax }}">Jay Chem Marketing</span>
         </a>
-        <p style="margin:0;font-size:15px;line-height:1.6;max-width:none">As reliable as the Sun is.<br><span style="white-space:{{ tagWrap }}">Chemicals and raw materials since 1988.</span></p>
+        <p style="margin:0;font-size:15px;line-height:1.6;max-width:none"><span style="white-space:nowrap">As reliable as the Sun is.</span><br><span style="white-space:{{ tagWrap }}">Chemicals and raw materials since 1988.</span></p>
       </div>
-      <div style="flex:0 1 auto">
+      <div style="flex:0 1 auto;grid-column:{{ footSpan }}">
         <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#FFB547;margin-bottom:14px">Email</div>
-        <div style="display:flex;flex-direction:column;gap:8px;font-size:{{ footEmailSize }};line-height:1.35;overflow-wrap:anywhere"><a href="mailto:info@jaychemmarketing.com" style="color:#FDF3DE">info@<wbr>jaychemmarketing.com</a><a href="mailto:dhairya@jaychemmarketing.com" style="color:#FDF3DE">dhairya@<wbr>jaychemmarketing.com</a></div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:{{ footEmailSize }};line-height:1.35;overflow-wrap:anywhere"><a href="mailto:info@jaychemmarketing.com" style="color:#FDF3DE;white-space:{{ emailWrap }}">info@<wbr>jaychemmarketing.com</a><a href="mailto:dhairya@jaychemmarketing.com" style="color:#FDF3DE;white-space:{{ emailWrap }}">dhairya@<wbr>jaychemmarketing.com</a></div>
       </div>
       <div style="flex:0 1 auto">
         <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#FFB547;margin-bottom:14px">Contact numbers</div>
-        <div style="display:flex;flex-direction:column;gap:6px;font-size:15px;color:#FDF3DE"><a href="tel:+917400071767" style="color:#FDF3DE">+91 7400071767</a><a href="tel:+919223433781" style="color:#FDF3DE">+91 9223433781</a></div>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:{{ footSmall }};color:#FDF3DE;white-space:nowrap"><a href="tel:+917400071767" style="color:#FDF3DE">+91 7400071767</a><a href="tel:+919223433781" style="color:#FDF3DE">+91 9223433781</a></div>
       </div>
       <div style="flex:0 1 auto">
         <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#FFB547;margin-bottom:14px">Address</div>
-        <div style="font-size:15px;line-height:1.55;color:#FDF3DE;white-space:{{ addrWrap }}"><sc-if value="{{ addrOneLine }}" hint-placeholder-val="{{ true }}">101 Labh Sarita, Opp. Manek Nagar,<br>M. G. Road, Kandivali (W).<br>Mumbai 400067, India.</sc-if><sc-if value="{{ addrBreak }}" hint-placeholder-val="{{ false }}">101 Labh Sarita,<br>Opp. Manek Nagar,<br>M. G. Road, Kandivali (W).<br>Mumbai 400067, India.</sc-if></div>
+        <div style="font-size:{{ footSmall }};line-height:1.55;color:#FDF3DE;white-space:{{ addrWrap }}"><sc-if value="{{ addrOneLine }}" hint-placeholder-val="{{ true }}">101 Labh Sarita, Opp. Manek Nagar,<br>M. G. Road, Kandivali (W).<br>Mumbai 400067, India.</sc-if><sc-if value="{{ addrBreak }}" hint-placeholder-val="{{ false }}">101 Labh Sarita,<br>Opp. Manek Nagar,<br><span style="white-space:nowrap">M. G. Road, Kandivali (W).</span><br>Mumbai 400067, India.</sc-if></div>
       </div>
     </div>
     <div style="border-top:1px solid rgba(253,243,222,0.12);padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;flex-wrap:wrap">
@@ -741,8 +741,8 @@ class Component extends DCLogic {
       barrelsWide: w >= 680, barrelsTall: w < 680,
       barrelsRatio: w < 1000 ? "16/9" : "21/9",
       addrBreak: mobile, addrOneLine: !mobile,
-      footCols: w >= 1000 ? "repeat(4,auto)" : (w >= 560 ? "repeat(2,auto)" : "repeat(2,minmax(0,1fr))"),
-      footGap: w >= 560 ? "40px 48px" : "32px 20px", tagWrap: w >= 560 ? "nowrap" : "normal", footLogoWrap: w >= 560 ? "nowrap" : "normal", footLogoMax: w >= 560 ? "none" : "100px", footEmailSize: w >= 560 ? "15px" : "14px",
+      footCols: w >= 1000 ? "repeat(4,auto)" : (w >= 560 ? "repeat(2,auto)" : "auto minmax(0,1fr)"),
+      footGap: w >= 560 ? "40px 48px" : "32px 20px", tagWrap: w >= 560 ? "nowrap" : "normal", footSpan: w >= 560 ? "auto" : "1 / -1", emailWrap: w >= 560 ? "normal" : "nowrap", footSmall: w >= 560 ? "15px" : "13px", footLogoWrap: w >= 560 ? "nowrap" : "normal", footLogoMax: w >= 560 ? "none" : "100px", footEmailSize: w >= 560 ? "15px" : "14px",
       addrWrap: w >= 560 ? "nowrap" : "normal",
       letterJustify: w < 1100 ? "center" : "space-between",
       ctaImgOrder: w < 680 ? -1 : 0,

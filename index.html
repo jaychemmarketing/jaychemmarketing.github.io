@@ -535,7 +535,7 @@ class Component extends DCLogic {
       if (!n) this.track("search_no_results", { search_term: term });
     }, 1200);
   }
-  openInq(name, src) { this.track("product_inquire_click", { product: name, source: src || "catalogue" }); document.documentElement.style.overflow = "hidden"; document.body.style.overflow = "hidden"; this.setState({ inq: name, inqSent: false }); }
+  openInq(name, src) { this.track("product_inquire_click", { product: name, source: src || "catalogue" }); document.documentElement.style.overflow = "hidden"; document.body.style.overflow = "hidden"; this.setState({ inq: name, inqSent: false, inqError: false }); }
   closeInqFn() { document.documentElement.style.overflow = ""; document.body.style.overflow = ""; this.setState({ inq: null, inqSent: false }); }
   setupCleanUrls() {
     const ids = ["home","about","products","services","careers","contact"];
@@ -633,7 +633,7 @@ class Component extends DCLogic {
         .then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || !j.success) { console.warn("Form:", r.status, j); throw new Error(j.error || ("HTTP " + r.status)); } }));
     }
     const body = Object.assign({}, data, { _cc: "dhairya@jaychemmarketing.com", _template: "table", _captcha: "false" });
-    return fetch("https://formsubmit.co/ajax/info@jaychemmarketing.com", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) })
+    return fetch("https://formsubmit.co/ajax/info@jaychemmarketing.com", { method: "POST", headers: { Accept: "application/json" }, body: new URLSearchParams(body), keepalive: true })
       .then(r => r.json().catch(() => ({})).then(j => { if (!r.ok || String(j.success) === "false") { console.warn("FormSubmit:", r.status, j); throw new Error(j.message || ("HTTP " + r.status)); } }));
   }
   setupMotion() {
@@ -778,7 +778,9 @@ class Component extends DCLogic {
         data._subject = "Product inquiry: " + this.state.inq;
         this.setState({ inqSending: true, inqError: false });
         const prod = this.state.inq;
-        this.sendForm(data).then(() => { this.track("inquiry_submit", { form: "product", product: prod, quantity_given: !!data.Quantity }); this.setState({ inqSending: false, inqSent: true }); }, err => { this.track("form_error", { form: "product", product: prod, error: String(err && err.message || err).slice(0, 100) }); this.setState({ inqSending: false, inqError: true }); });
+        let failedInq = false;
+        const quickInq = setTimeout(() => { if (!failedInq) this.setState({ inqSending: false, inqSent: true }); }, 3000);
+        this.sendForm(data).then(() => { clearTimeout(quickInq); this.track("inquiry_submit", { form: "product", product: prod, quantity_given: !!data.Quantity }); this.setState({ inqSending: false, inqSent: true }); }, err => { clearTimeout(quickInq); failedInq = true; this.track("form_error", { form: "product", product: prod, error: String(err && err.message || err).slice(0, 100) }); this.setState({ inqSending: false, inqSent: false, inqError: true }); });
       },
       inqAlign: mobile ? "flex-end" : "center", inqPad: mobile ? "0" : "24px", inqRadius: mobile ? "24px 24px 0 0" : "24px",
       resultLabel: q || letter ? `${shown} of ${total} products` : `${total} products, A to Z`,
@@ -810,7 +812,9 @@ class Component extends DCLogic {
         const data = Object.fromEntries(new FormData(e.currentTarget).entries());
         data._subject = "Website enquiry from " + (data.Name || "a visitor");
         this.setState({ sending: true, sendError: false });
-        this.sendForm(data).then(() => { this.track("inquiry_submit", { form: "contact", product: data["Product or service"] || undefined }); this.setState({ sending: false, sent: true }); }, err => { this.track("form_error", { form: "contact", error: String(err && err.message || err).slice(0, 100) }); this.setState({ sending: false, sendError: true }); });
+        let failedContact = false;
+        const quickContact = setTimeout(() => { if (!failedContact) this.setState({ sending: false, sent: true }); }, 3000);
+        this.sendForm(data).then(() => { clearTimeout(quickContact); this.track("inquiry_submit", { form: "contact", product: data["Product or service"] || undefined }); this.setState({ sending: false, sent: true }); }, err => { clearTimeout(quickContact); failedContact = true; this.track("form_error", { form: "contact", error: String(err && err.message || err).slice(0, 100) }); this.setState({ sending: false, sent: false, sendError: true }); });
       },
       resetForm: () => this.setState({ sent: false, sendError: false })
     };
